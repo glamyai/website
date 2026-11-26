@@ -10,6 +10,10 @@
   font-weight: 600;
 }
 
+.watch-player {
+  position: relative;
+}
+
 .watch-frame video {
   display: block;
   width: 100%;
@@ -21,9 +25,39 @@
 }
 
 .watch-frame[data-format="9x16"] video {
-  max-width: min(100%, calc(70svh * 9 / 16));
-  margin-inline: auto;
   aspect-ratio: 9 / 16;
+}
+
+.watch-frame video:fullscreen {
+  border-radius: 0;
+}
+
+.watch-play:not([hidden]) {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.8);
+  color: #fff;
+  cursor: pointer;
+}
+
+.watch-play::before {
+  content: "";
+  margin-left: 4px;
+  border-block: 10px solid transparent;
+  border-left: 16px solid currentColor;
+}
+
+.watch-play:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
 }
 
 .watch-status {

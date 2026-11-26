@@ -1,5 +1,6 @@
 {
   "watch": {
+    "play": "Riproduci il film",
     "title": "La memoria viva del tuo hotel.",
     "unavailable": "Questa versione non è ancora disponibile.",
     "error": "Impossibile caricare il film. Riprova tra poco."

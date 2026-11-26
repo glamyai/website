@@ -1,5 +1,6 @@
 {
   "watch": {
+    "play": "Play film",
     "title": "Your hotel’s living memory.",
     "unavailable": "This version is not yet available.",
     "error": "The film could not load. Try again shortly."

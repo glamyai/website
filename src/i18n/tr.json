@@ -1,5 +1,6 @@
 {
   "watch": {
+    "play": "Filmi oynat",
     "title": "Otelinizin yaşayan hafızası.",
     "unavailable": "Bu sürüm henüz hazır değil.",
     "error": "Film yüklenemedi. Biraz sonra tekrar dene."
