@@ -1,0 +1,36 @@
+.watch-page {
+  min-height: 80svh;
+  padding-block: calc(var(--header-h) + var(--space-4)) var(--space-5);
+}
+
+.watch-page h1 {
+  margin-bottom: var(--space-3);
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.watch-frame video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #111;
+  color-scheme: dark;
+}
+
+.watch-frame[data-format="9x16"] video {
+  max-width: min(100%, calc(70svh * 9 / 16));
+  margin-inline: auto;
+  aspect-ratio: 9 / 16;
+}
+
+.watch-status {
+  color: var(--nav-text-muted);
+}
+
+.watch-frame video[hidden],
+.watch-status:empty {
+  display: none;
+}

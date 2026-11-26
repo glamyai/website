@@ -10,6 +10,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, "src/index.html"),
+        watch: resolve(__dirname, "src/watch/index.html"),
         privacyEn: resolve(__dirname, "src/en/privacy/index.html"),
         privacyTr: resolve(__dirname, "src/tr/privacy/index.html"),
         privacyIt: resolve(__dirname, "src/it/privacy/index.html"),

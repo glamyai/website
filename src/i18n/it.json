@@ -1,4 +1,9 @@
 {
+  "watch": {
+    "title": "La memoria viva del tuo hotel.",
+    "unavailable": "Questa versione non è ancora disponibile.",
+    "error": "Impossibile caricare il film. Riprova tra poco."
+  },
   "brand": "glamyai",
   "nav": {
     "what": "Prodotto",

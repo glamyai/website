@@ -28,6 +28,8 @@ jobs:
       - name: install
         run: npm ci
       - name: build
+        env:
+          VITE_GLAMY_FILM_BASE_URL: ${{ vars.GLAMY_FILM_BASE_URL }}
         run: npm run build
       - name: upload artifact
         uses: actions/upload-pages-artifact@v3

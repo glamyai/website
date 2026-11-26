@@ -1,5 +1,7 @@
 import "../styles/hero.css";
 import { applyTranslations, detectLanguage } from "./i18n.js";
+import { filmWatchPath } from "./filmSources.js";
+import { initWatch } from "./watch.js";
 import { CONTACT_EMAIL, CAREERS_EMAIL } from "./config.js";
 import { applyPrivacyMetadata, renderPrivacyPage } from "./privacy.js";
 import { applyResearchMetadata, renderResearchPage } from "./research.js";
@@ -8,7 +10,8 @@ import {
   getPrivacyPath,
   getResearchPath,
   getResearchSlugFromPath,
-  isPrivacyPath
+  isPrivacyPath,
+  supportedLanguages
 } from "./routes.js";
 
 import hero from "./sections/hero.js";
@@ -23,11 +26,18 @@ import footer from "./sections/footer.js";
 const main = document.getElementById("main");
 const navToggle = document.querySelector(".nav-toggle");
 const mobileMenu = document.getElementById("mobile-menu");
+const isWatchPage = main.hasAttribute("data-watch-page");
 const isPrivacyPage = isPrivacyPath();
 const activeResearchSlug = getResearchSlugFromPath();
 const isResearchPage = Boolean(activeResearchSlug);
 const isDocumentPage = isPrivacyPage || isResearchPage;
+const updateWatch = isWatchPage ? initWatch(main) : null;
 let activeLang = isResearchPage && !getLanguageFromPath() ? "en" : detectLanguage();
+
+if (isWatchPage) {
+  const requestedLang = new URLSearchParams(window.location.search).get("lang");
+  if (supportedLanguages.includes(requestedLang)) activeLang = requestedLang;
+}
 
 if (isPrivacyPage) {
   main.replaceChildren(renderPrivacyPage(activeLang));
@@ -35,7 +45,7 @@ if (isPrivacyPage) {
 } else if (isResearchPage) {
   main.replaceChildren(renderResearchPage(activeResearchSlug, activeLang));
   applyResearchMetadata(activeResearchSlug, activeLang);
-} else {
+} else if (!isWatchPage) {
   main.innerHTML = [
     hero(),
     whatWeDo(),
@@ -56,7 +66,7 @@ function updatePrivacyLinks(lang) {
 }
 
 function updateHeaderLinksForPage() {
-  if (!isDocumentPage) return;
+  if (!isDocumentPage && !isWatchPage) return;
   document.querySelectorAll("header a[href^=\"#\"]").forEach((link) => {
     const hash = link.getAttribute("href");
     link.setAttribute("href", `/${hash}`);
@@ -72,6 +82,7 @@ if (emailEl) {
 applyTranslations(activeLang);
 updatePrivacyLinks(activeLang);
 updateHeaderLinksForPage();
+updateWatch?.(activeLang);
 
 function updateTrustMarkets() {
   const listEl = document.querySelector("[data-trust-markets]");
@@ -184,6 +195,12 @@ document.querySelectorAll("[data-lang]").forEach((btn) => {
     activeLang = lang;
     applyTranslations(lang);
     updatePrivacyLinks(lang);
+    if (isWatchPage) {
+      updateWatch(lang);
+      history.replaceState(null, "", filmWatchPath(lang));
+      closeMobileMenu();
+      return;
+    }
     updateTrustMarkets();
     applyHeroTitleLines();
     replaySubtitleReveal();
