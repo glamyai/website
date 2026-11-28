@@ -1,9 +1,6 @@
 export default function hero() {
   return `
     <section id="hero" class="hero" aria-labelledby="hero-title">
-      <div class="hero-atmosphere" data-hero-atmosphere aria-hidden="true">
-        <div class="hero-atmosphere__scene" data-hero-atmosphere-scene></div>
-      </div>
       <div class="hero-media" aria-hidden="true" data-hero-media>
         <video
           class="hero-video hero-video-1 is-active"

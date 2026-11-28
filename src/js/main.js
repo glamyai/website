@@ -7,7 +7,6 @@ import { applyPrivacyMetadata, renderPrivacyPage } from "./privacy.js";
 import homepage from "./sections/homepage.js";
 import { applyHomeMetadata, homepagePath } from "./homeMetadata.js";
 import { initInlineFilm } from "./inlineFilm.js";
-import { initHeroAtmosphere } from "./heroAtmosphere.js";
 import {
   getLanguageFromPath,
   getPrivacyPath,
@@ -234,7 +233,6 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 const heroA = document.querySelector("[data-hero-video=\"a\"]");
 const heroB = document.querySelector("[data-hero-video=\"b\"]");
 const heroSection = document.querySelector(".hero");
-const updateHeroAtmosphere = initHeroAtmosphere(heroSection, heroA, heroB);
 const header = document.querySelector("header");
 const ecomHero = document.querySelector(".products-hero");
 const ecomHeroImg = document.querySelector("[data-ecom-hero-img]");
@@ -252,7 +250,6 @@ function safePlay(video) {
 function setActiveVideo(next, current) {
   if (current) current.classList.remove("is-active");
   if (next) next.classList.add("is-active");
-  updateHeroAtmosphere();
 }
 
 let activeVideo = heroA;
