@@ -7,10 +7,7 @@ User-agent: PerplexityBot
 User-agent: Claude-SearchBot
 User-agent: ClaudeBot
 User-agent: CCBot
-Disallow: /research/financial-model
-Disallow: /research/market-opportunity
-Disallow: /*/research/financial-model
-Disallow: /*/research/market-opportunity
+Disallow: /resources/
 
 # User-directed fetchers and Googlebot/Bingbot retain retrieval access.
 Sitemap: https://glamyai.com/sitemap.xml

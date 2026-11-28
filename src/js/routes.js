@@ -10,7 +10,8 @@ export function normalizeLanguage(lang) {
 }
 
 export function getLanguageFromPath(pathname = window.location.pathname) {
-  const [, lang] = pathname.split("/");
+  const [, prefix, , resourceLang] = pathname.split("/");
+  const lang = prefix === "resources" ? resourceLang : prefix;
   return supportedLanguages.includes(lang) ? lang : null;
 }
 
@@ -25,6 +26,7 @@ export function getPrivacyPath(lang) {
 
 export function getResearchSlugFromPath(pathname = window.location.pathname) {
   const parts = pathname.split("/").filter(Boolean);
+  if (parts.at(-1) === "index.html" && ["financial-model", "market-opportunity"].includes(parts.at(-2))) parts.pop();
   if (parts.length === 2) {
     return parts[0] === "research" && supportedResearchSlugs.includes(parts[1])
       ? parts[1]
@@ -38,7 +40,8 @@ export function getResearchSlugFromPath(pathname = window.location.pathname) {
   ) ? parts[2] : null;
 }
 
-export function getResearchPath(lang, slug = "market-opportunity") {
+export function getResearchPath(lang, slug = "market-opportunity", resourceBase = "") {
+  if (resourceBase) return `${resourceBase}${normalizeLanguage(lang)}/`;
   const researchSlug = supportedResearchSlugs.includes(slug) ? slug : "market-opportunity";
   return `/${normalizeLanguage(lang)}/research/${researchSlug}/`;
 }

@@ -30,6 +30,8 @@ jobs:
       - name: build
         env:
           VITE_GLAMY_FILM_BASE_URL: ${{ vars.GLAMY_FILM_BASE_URL }}
+          GLAMY_FINANCIAL_RESOURCE_ID: ${{ secrets.GLAMY_FINANCIAL_RESOURCE_ID }}
+          GLAMY_MARKET_RESOURCE_ID: ${{ secrets.GLAMY_MARKET_RESOURCE_ID }}
         run: npm run build
       - name: upload artifact
         uses: actions/upload-pages-artifact@v3

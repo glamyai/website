@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import homepage from "../src/js/sections/homepage.js";
 import footer from "../src/js/sections/footer.js";
 import { homeMetadata, homeGraph, homepagePath } from "../src/js/homeMetadata.js";
+import { getResourceDocuments, researchAccessHTML, resourceDocumentHTML } from "./research-resources.js";
 
 const languages = ["en", "tr", "it"];
 const dictionaries = Object.fromEntries(languages.map((lang) => [lang, JSON.parse(readFileSync(new URL(`../src/i18n/${lang}.json`, import.meta.url), "utf8"))]));
@@ -47,6 +48,7 @@ function homeHTML(template, lang) {
 
 export default function staticDiscovery() {
   let command;
+  const resourceTemplates = new Map();
   return {
     name: 'glamy-static-discovery',
     enforce: 'post',
@@ -55,7 +57,7 @@ export default function staticDiscovery() {
       // Match GitHub Pages' existing directory redirects rather than Vite's SPA fallback.
       server.middlewares.use((req, res, next) => {
         const url = new URL(req.url, 'http://localhost');
-        if (/^\/(?:(?:en|tr|it)(?:\/privacy)?|watch|(?:(?:en|tr|it)\/)?research\/(financial-model|market-opportunity|living-organization-thesis))$/.test(url.pathname)) {
+        if (/^\/(?:(?:en|tr|it)(?:\/privacy)?|watch|(?:(?:en|tr|it)\/)?research\/(financial-model|market-opportunity|living-organization-thesis))$/.test(url.pathname) || /^\/resources\/[a-f0-9]{64}(?:\/(?:en|tr|it))?$/.test(url.pathname)) {
           res.writeHead(301, { Location: url.pathname + '/' + url.search });
           res.end();
           return;
@@ -67,10 +69,8 @@ export default function staticDiscovery() {
       const match = context.filename.replaceAll('\\', '/').match(/\/(en|tr|it)?\/?research\/(financial-model|market-opportunity)\/index\.html$/);
       if (match) {
         const [, language = 'en', slug] = match;
-        const content = readFileSync(resolve('src/content/research', `${slug}-${language}.md`), 'utf8');
-        // No separate downloadable investor representation is emitted.
-        const payload = JSON.stringify({[slug]: {[language]: content}}).replaceAll('<', '\\u003c');
-        return html.replace('</body>', `<script type="application/json" data-research-content>${payload}</script>\n</body>`);
+        resourceTemplates.set(`${slug}:${language}`, html);
+        return researchAccessHTML(html, slug, language);
       }
       if (command === 'serve' && context.filename === resolve('src/index.html')) return homeHTML(html, 'en');
       return html;
@@ -79,6 +79,15 @@ export default function staticDiscovery() {
       const template = bundle['index.html'].source;
       bundle['index.html'].source = homeHTML(template, 'en');
       for (const lang of languages) this.emitFile({type:'asset', fileName:`${lang}/index.html`, source:homeHTML(template, lang)});
+      // Resource identifiers are build-only: no route map, manifest, or shared module is published.
+      for (const [slug, id] of Object.entries(getResourceDocuments())) {
+        const resourceBase = `/resources/${id}/`;
+        for (const lang of languages) {
+          const resource = resourceDocumentHTML(resourceTemplates.get(`${slug}:${lang}`), slug, lang, resourceBase);
+          this.emitFile({ type: 'asset', fileName: `resources/${id}/${lang}/index.html`, source: resource });
+          if (lang === 'en') this.emitFile({ type: 'asset', fileName: `resources/${id}/index.html`, source: resource });
+        }
+      }
       const thesis = languages.map((lang) => `/${lang}/research/living-organization-thesis/`);
       const home = languages.map(homepagePath);
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[home,thesis].flatMap((group) => group.map((path) => `<url><loc>https://glamyai.com${path}</loc>${group.map((alternate,index) => `<xhtml:link rel="alternate" hreflang="${languages[index]}" href="https://glamyai.com${alternate}"/>`).join('')}${group === home ? '<xhtml:link rel="alternate" hreflang="x-default" href="https://glamyai.com/"/>' : ''}</url>`)).join('\n')}\n</urlset>\n`;

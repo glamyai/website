@@ -99,12 +99,12 @@ export function renderResearchPage(slug, lang) {
   return section;
 }
 
-export function applyResearchMetadata(slug, lang) {
+export function applyResearchMetadata(slug, lang, resourceBase) {
   const pageSlug = researchMetadata[slug] ? slug : "market-opportunity";
   applyLocalizedPageMetadata({
     lang: normalizeLanguage(lang),
     metadata: researchMetadata[pageSlug],
     includeAlternates: pageSlug === "living-organization-thesis",
-    pathForLanguage: (pageLang) => getResearchPath(pageLang, pageSlug)
+    pathForLanguage: (pageLang) => getResearchPath(pageLang, pageSlug, resourceBase)
   });
 }

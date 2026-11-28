@@ -23,7 +23,7 @@ const navToggle = document.querySelector(".nav-toggle");
 const mobileMenu = document.getElementById("mobile-menu");
 const isWatchPage = main.hasAttribute("data-watch-page");
 const isPrivacyPage = isPrivacyPath();
-const activeResearchSlug = getResearchSlugFromPath();
+const activeResearchSlug = main.dataset.researchSlug || getResearchSlugFromPath();
 const isResearchPage = Boolean(activeResearchSlug);
 const isDocumentPage = isPrivacyPage || isResearchPage;
 const updateWatch = isWatchPage ? initWatch(main) : null;
@@ -38,10 +38,12 @@ if (isPrivacyPage) {
   main.replaceChildren(renderPrivacyPage(activeLang));
   applyPrivacyMetadata(activeLang);
 } else if (isResearchPage) {
-  import("./research.js").then(({ renderResearchPage, applyResearchMetadata }) => {
-    main.replaceChildren(renderResearchPage(activeResearchSlug, activeLang));
-    applyResearchMetadata(activeResearchSlug, activeLang);
-  });
+  if (!main.hasAttribute("data-research-access")) {
+    import("./research.js").then(({ renderResearchPage, applyResearchMetadata }) => {
+      main.replaceChildren(renderResearchPage(activeResearchSlug, activeLang));
+      applyResearchMetadata(activeResearchSlug, activeLang, main.dataset.researchBase);
+    });
+  }
 } else if (!isWatchPage) {
   if (!main.hasAttribute("data-prerendered")) main.innerHTML = homepage();
 }
@@ -172,7 +174,7 @@ document.querySelectorAll("[data-lang]").forEach((btn) => {
       return;
     }
     if (isResearchPage) {
-      window.location.href = getResearchPath(lang, activeResearchSlug);
+      window.location.href = getResearchPath(lang, activeResearchSlug, main.dataset.researchBase);
       return;
     }
     activeLang = lang;
