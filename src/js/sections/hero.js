@@ -9,7 +9,7 @@ export default function hero() {
           playsinline
           poster="/media/hero-poster.webp"
           preload="auto"
-          data-hero-video="a"
+          data-hero-video="middle"
         >
           <source src="/media/hero-1-web.mp4" type="video/mp4" />
         </video>
@@ -19,9 +19,19 @@ export default function hero() {
           muted
           playsinline
           preload="metadata"
-          data-hero-video="b"
+          data-hero-video="a"
         >
           <source src="/media/hero-2-web.mp4" type="video/mp4" />
+        </video>
+        <video
+          class="hero-video hero-video-2"
+          autoplay
+          muted
+          playsinline
+          preload="metadata"
+          data-hero-video="b"
+        >
+          <source src="/media/hero-3-web.mp4" type="video/mp4" />
         </video>
         <div class="hero-overlay"></div>
       </div>

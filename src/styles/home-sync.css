@@ -6,21 +6,23 @@
   max-width: 34ch;
   text-wrap: balance;
 }
+#hero h1 { font-weight: 600; color: #f2f1ed; }
 .hero .reveal-line { text-wrap: balance; }
 .hero-subtitle { text-wrap: pretty; }
+#hero .hero-subtitle { color: #f2f1ed; }
 #hero .hero-ctas { gap: 0.75rem; }
 #hero .hero-ctas .button { white-space: nowrap; }
 #hero .hero-ctas .button + .button { margin-left: 0; }
 
 /* Keep copy below the subjects' faces in the approved source framing. */
 .hero-content { padding-top: clamp(19rem, 25vw, 22rem); }
-.hero-video { object-position: center top; }
+.hero-video { object-position: center top; filter: brightness(1.12) contrast(0.92); }
 @media (max-width: 1024px) {
   .hero .hero-content { padding-top: 21rem; }
   .hero-video { object-position: 75% top; }
 }
 .hero-overlay {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.4) 30%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.65) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.15) 30%, rgba(0, 0, 0, 0.3) 60%, rgba(0, 0, 0, 0.3) 100%);
 }
 
 #what-title,
@@ -208,17 +210,24 @@
   html[lang="it"] #what-title { font-size: 2.25rem; }
   html[lang="it"] .product-suite__lead { letter-spacing: -0.02em; }
 }
-/* A single full-bleed video composition on mobile, with natural content height. */
+/* Clear mobile video opening, fading into the naturally sized text area. */
 @media (max-width: 900px) {
   #hero {
     min-height: 0;
+    background: #000;
+  }
+  #hero .hero-media {
+    inset: var(--header-h) 0 auto;
+    height: clamp(24rem, 110vw, 34rem);
   }
   #hero .hero-video { object-position: 62% center; }
+  #hero .hero-video[data-hero-video="a"] { object-position: 42% center; }
+  #hero .hero-video[data-hero-video="b"] { object-position: 40% center; }
   #hero .hero-overlay {
-    background: rgba(0, 0, 0, 0.56);
+    background: linear-gradient(180deg, transparent 32%, rgba(0, 0, 0, 0.12) 44%, rgba(0, 0, 0, 0.65) 58%, rgba(0, 0, 0, 0.95) 82%, #000 100%);
   }
   #hero .hero-content {
-    padding: clamp(4rem, 13vw, 5rem) clamp(24px, 6vw, 32px) 3.5rem;
+    padding: clamp(14rem, 60vw, 21rem) clamp(24px, 6vw, 32px) 3.5rem;
   }
   #hero .hero-content > :last-child { margin-bottom: 0; }
   #hero h1 {

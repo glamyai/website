@@ -232,6 +232,9 @@ if (careersForm) wireMailtoForm(careersForm, CAREERS_EMAIL, "Careers");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const heroA = document.querySelector("[data-hero-video=\"a\"]");
 const heroB = document.querySelector("[data-hero-video=\"b\"]");
+const heroVideos = Array.from(document.querySelectorAll("[data-hero-video]"));
+const heroSequence = [heroVideos[0], heroA, heroB];
+const heroFadeDuration = 1500;
 const heroSection = document.querySelector(".hero");
 const header = document.querySelector("header");
 const ecomHero = document.querySelector(".products-hero");
@@ -252,8 +255,9 @@ function setActiveVideo(next, current) {
   if (next) next.classList.add("is-active");
 }
 
-let activeVideo = heroA;
-let nextVideo = heroB;
+let activeVideo = heroSequence[0];
+let activeVideoIndex = 0;
+let nextVideo = heroSequence[1];
 let switchTimeout = null;
 let switching = false;
 let onTimeUpdate = null;
@@ -263,7 +267,7 @@ function scheduleSwitch(video) {
   if (switchTimeout) clearTimeout(switchTimeout);
   if (onTimeUpdate) video.removeEventListener("timeupdate", onTimeUpdate);
 
-  const fadeDuration = 1500;
+  const fadeDuration = heroFadeDuration;
   const safetyMargin = 200;
   onTimeUpdate = () => {
     if (!video.duration || switching) return;
@@ -286,43 +290,45 @@ function switchVideos() {
 
   const previous = activeVideo;
   activeVideo = nextVideo;
-  nextVideo = previous;
+  activeVideoIndex = (activeVideoIndex + 1) % heroSequence.length;
+  nextVideo = heroSequence[(activeVideoIndex + 1) % heroSequence.length];
 
   window.setTimeout(() => {
     if (previous) previous.pause();
     switching = false;
     scheduleSwitch(activeVideo);
-  }, 1500);
+  }, heroFadeDuration);
 }
 
 function initHeroVideoLoop() {
   if (!heroA || !heroB || prefersReducedMotion) return;
-  heroA.loop = false;
-  heroB.loop = false;
+  heroVideos.forEach((video) => {
+    video.loop = false;
+  });
 
-  activeVideo = heroA;
-  nextVideo = heroB;
+  activeVideo = heroSequence[0];
+  activeVideoIndex = 0;
+  nextVideo = heroSequence[1];
 
-  heroA.currentTime = 0;
-  safePlay(heroA);
+  activeVideo.currentTime = 0;
+  safePlay(activeVideo);
 
-  if (heroB.readyState < 1) {
-    heroB.load();
-  }
+  heroVideos.slice(1).forEach((video) => {
+    if (video.readyState < 1) video.load();
+  });
 
-  const onLoaded = () => scheduleSwitch(heroA);
-  if (heroA.readyState >= 1) {
+  const onLoaded = () => scheduleSwitch(activeVideo);
+  if (activeVideo.readyState >= 1) {
     onLoaded();
   } else {
-    heroA.addEventListener("loadedmetadata", onLoaded, { once: true });
+    activeVideo.addEventListener("loadedmetadata", onLoaded, { once: true });
   }
 }
 
 document.addEventListener("visibilitychange", () => {
   if (!heroA || !heroB || prefersReducedMotion) return;
   if (document.hidden) {
-    heroA.pause();
-    heroB.pause();
+    heroVideos.forEach((video) => video.pause());
     if (switchTimeout) clearTimeout(switchTimeout);
   } else {
     safePlay(activeVideo);
