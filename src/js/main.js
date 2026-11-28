@@ -262,6 +262,15 @@ let switchTimeout = null;
 let switching = false;
 let onTimeUpdate = null;
 
+function prepareHeroVideo(video) {
+  const source = video?.querySelector("source[data-src]");
+  if (!source) return;
+  source.src = source.dataset.src;
+  source.removeAttribute("data-src");
+  video.preload = "auto";
+  video.load();
+}
+
 function scheduleSwitch(video) {
   if (!video) return;
   if (switchTimeout) clearTimeout(switchTimeout);
@@ -269,19 +278,29 @@ function scheduleSwitch(video) {
 
   const fadeDuration = heroFadeDuration;
   const safetyMargin = 200;
+  const preloadLead = 3000;
   onTimeUpdate = () => {
     if (!video.duration || switching) return;
     const remainingMs = (video.duration - video.currentTime) * 1000;
+    if (remainingMs <= fadeDuration + safetyMargin + preloadLead) {
+      prepareHeroVideo(nextVideo);
+    }
     if (remainingMs <= fadeDuration + safetyMargin) {
       video.removeEventListener("timeupdate", onTimeUpdate);
       switchVideos();
     }
   };
   video.addEventListener("timeupdate", onTimeUpdate);
+  onTimeUpdate();
 }
 
 function switchVideos() {
-  if (!activeVideo || !nextVideo || switching) return;
+  if (!activeVideo || !nextVideo || switching || document.hidden) return;
+  prepareHeroVideo(nextVideo);
+  if (nextVideo.readyState < 3) {
+    nextVideo.addEventListener("canplay", switchVideos, { once: true });
+    return;
+  }
   switching = true;
 
   nextVideo.currentTime = 0;
@@ -312,10 +331,6 @@ function initHeroVideoLoop() {
 
   activeVideo.currentTime = 0;
   safePlay(activeVideo);
-
-  heroVideos.slice(1).forEach((video) => {
-    if (video.readyState < 1) video.load();
-  });
 
   const onLoaded = () => scheduleSwitch(activeVideo);
   if (activeVideo.readyState >= 1) {

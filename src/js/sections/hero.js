@@ -15,23 +15,21 @@ export default function hero() {
         </video>
         <video
           class="hero-video hero-video-2"
-          autoplay
           muted
           playsinline
-          preload="metadata"
+          preload="none"
           data-hero-video="a"
         >
-          <source src="/media/hero-2-web.mp4" type="video/mp4" />
+          <source data-src="/media/hero-2-web.mp4" type="video/mp4" />
         </video>
         <video
           class="hero-video hero-video-2"
-          autoplay
           muted
           playsinline
-          preload="metadata"
+          preload="none"
           data-hero-video="b"
         >
-          <source src="/media/hero-3-web.mp4" type="video/mp4" />
+          <source data-src="/media/hero-3-web.mp4" type="video/mp4" />
         </video>
         <div class="hero-overlay"></div>
       </div>

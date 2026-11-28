@@ -24,7 +24,7 @@ export default function products() {
     <section id="shared-memory" class="products" aria-labelledby="products-hero-title">
       <div class="products-hero" aria-labelledby="products-hero-title">
         <div class="products-hero__bg" data-ecom-hero>
-          <img src="/media/products/hero-use-cases.png" alt="" aria-hidden="true" data-ecom-hero-img />
+          <img src="/media/products/hero-use-cases.png" alt="" aria-hidden="true" loading="lazy" decoding="async" data-ecom-hero-img />
         </div>
         <div class="products-hero__overlay"></div>
         <div class="products-hero__inner">
