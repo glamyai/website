@@ -23,6 +23,12 @@ export function applyTranslations(lang) {
       el.textContent = value;
     }
   });
+  for (const attribute of ["alt", "aria-label"]) {
+    document.querySelectorAll(`[data-i18n-${attribute}]`).forEach((el) => {
+      const value = getByPath(dict, el.getAttribute(`data-i18n-${attribute}`));
+      if (value !== null) el.setAttribute(attribute, value);
+    });
+  }
 }
 
 export function detectLanguage() {

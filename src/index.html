@@ -6,11 +6,13 @@
   <title>glamyai</title>
   <link rel="icon" type="image/svg+xml" href="/media/brand/favicon.svg" />
   <link rel="shortcut icon" href="/media/brand/favicon.svg" />
+  <link rel="preload" as="image" href="/media/hero-poster.webp" fetchpriority="high" media="(max-width: 900px) and (orientation: portrait)" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles/base.css" />
   <link rel="stylesheet" href="/styles/forms.css" />
+  <link rel="stylesheet" href="/styles/home-sync.css" />
 </head>
 <body>
   <header>
@@ -26,13 +28,11 @@
         </span>
       </button>
       <nav aria-label="Primary">
-        <a href="#what-we-do" data-i18n="nav.what">Product</a>
-        <a href="#how-we-work" data-i18n="nav.how">How It Works</a>
-        <a href="#products" data-i18n="nav.products">Use Cases</a>
-        <a href="#way-of-working" data-i18n="nav.way">New Way of Working</a>
-        <a href="#trust" data-i18n="nav.trust" hidden aria-hidden="true">Trust</a>
-        <a href="#careers" data-i18n="nav.careers">Careers</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a href="#what-we-do" data-i18n="homeNav.what">Product</a>
+        <a href="#how-we-work" data-i18n="homeNav.how">How It Works</a>
+        <a href="#way-of-working" data-i18n="homeNav.way">Operational Control</a>
+        <a href="#products" data-i18n="homeNav.products">Getting Started</a>
+        <a href="#contact" data-i18n="homeNav.contact">Contact</a>
       </nav>
       <div class="header-actions">
         <div class="lang-switch" aria-label="Language switch">
@@ -54,13 +54,11 @@
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
       <div class="mobile-menu__panel" role="dialog" aria-modal="true" aria-label="Site menu">
         <nav class="mobile-menu__nav" aria-label="Mobile">
-          <a href="#what-we-do" data-i18n="nav.what">Product</a>
-          <a href="#how-we-work" data-i18n="nav.how">How It Works</a>
-          <a href="#products" data-i18n="nav.products">Use Cases</a>
-          <a href="#way-of-working" data-i18n="nav.way">New Way of Working</a>
-          <a href="#trust" data-i18n="nav.trust" hidden aria-hidden="true">Trust</a>
-          <a href="#careers" data-i18n="nav.careers">Careers</a>
-          <a href="#contact" data-i18n="nav.contact">Contact</a>
+          <a href="#what-we-do" data-i18n="homeNav.what">Product</a>
+          <a href="#how-we-work" data-i18n="homeNav.how">How It Works</a>
+          <a href="#way-of-working" data-i18n="homeNav.way">Operational Control</a>
+          <a href="#products" data-i18n="homeNav.products">Getting Started</a>
+          <a href="#contact" data-i18n="homeNav.contact">Contact</a>
           <a class="mobile-menu__platform-link" href="https://app.glamyai.com/login">
             <span data-i18n="platform.access">Access</span>
             <svg class="platform-access__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">

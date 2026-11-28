@@ -8,7 +8,7 @@ export default function contact() {
             <div class="contact-card__content">
               <span class="contact-card__tab" aria-hidden="true"></span>
               <h2 id="contact-title" data-i18n="contact.cards.contact.title">Contact</h2>
-              <p data-i18n="contact.cards.contact.desc">For inquiries, partnerships, or general questions, email us.</p>
+              <p data-i18n="contact.cards.contact.desc">Email us for demo requests, partnerships or other inquiries.</p>
               <a class="contact-card__email" href="mailto:contact@glamyai.com">contact@glamyai.com</a>
             </div>
             <div class="contact-card__stripe" aria-hidden="true"></div>

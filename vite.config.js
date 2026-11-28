@@ -1,8 +1,10 @@
 import { defineConfig } from "vite";
 import { resolve } from "node:path";
+import staticDiscovery from "./scripts/static-discovery.js";
 
 export default defineConfig({
   root: "src",
+  plugins: [staticDiscovery()],
   base: "/",
   build: {
     outDir: "../dist",

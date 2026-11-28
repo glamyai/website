@@ -22,11 +22,15 @@ function upsertLink(rel, href, hreflang) {
   link.setAttribute("href", href);
 }
 
-export function applyLocalizedPageMetadata({ lang, metadata, pathForLanguage }) {
+export function applyLocalizedPageMetadata({ lang, metadata, pathForLanguage, includeAlternates = true }) {
   const pageMetadata = metadata[lang] || metadata.en;
   document.title = pageMetadata.title;
   upsertMeta("description", pageMetadata.description);
   upsertLink("canonical", `https://glamyai.com${pathForLanguage(lang)}`);
+  if (!includeAlternates) {
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+    return;
+  }
   ["en", "tr", "it"].forEach((alternateLang) => {
     upsertLink(
       "alternate",

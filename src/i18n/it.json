@@ -19,139 +19,129 @@
     "access": "Accedi"
   },
   "hero": {
-    "title": "AI che puoi gestire, non solo con cui chattare",
-    "subtitle": "Instrada le richieste ed esegui workflow, mantenendo costi e risultati osservabili sulla base dei dati della tua azienda.",
-    "cta_contact": "Parliamone",
-    "cta_careers": "Carriere"
+    "title": "A sapere come funziona davvero il tuo hotel non sono i software, ma le persone che ci lavorano.",
+    "subtitle": "Gran parte di queste conoscenze non si trova nel PMS o nel CRM, ma nell’esperienza e nelle conversazioni del personale. Glamy le trasforma nella memoria condivisa del tuo hotel.",
+    "cta_film": "Guarda il video",
+    "cta_contact": "Richiedi una demo"
   },
   "what": {
-    "title": "Workflow di intelligenza artificiale controllati per le operazioni reali",
-    "lead": "Glamy consente di utilizzare i principali modelli di intelligenza artificiale sui dati aziendali in modo efficiente nei costi.",
+    "time": "Sono le 23:40.",
+    "title": "L’ospite della camera 412 chiama per la terza volta. L’aria condizionata continua a non funzionare.",
     "cap1": {
-      "title": "Instradamento delle Richieste",
-      "desc": "Controlla come le richieste vengono instradate verso modelli o configurazioni."
+      "title": "Cosa sa il sistema?",
+      "desc": "C’è una segnalazione di guasto ancora aperta."
     },
     "cap2": {
-      "title": "Esecuzione dei Workflow",
-      "desc": "Esegui configurazioni controllate con passaggi espliciti."
+      "title": "Cosa sa il personale?",
+      "desc": "Due interventi non hanno risolto il problema. Il figlio dell’ospite sta dormendo. Restano solo due camere di categoria superiore."
     },
     "cap3": {
-      "title": "Operazioni Osservabili",
-      "desc": "Monitora costi, utilizzo e risultati durante le interazioni."
-    }
+      "title": "Come decide chi lavora in hotel?",
+      "desc": "Un membro esperto del personale può mettere insieme queste informazioni e decidere come intervenire."
+    },
+    "question": "Ma chi impara davvero?",
+    "question_detail": "La persona o l’hotel?",
+    "definition": "Glamy è la memoria operativa del tuo hotel.",
+    "explanation": "Impara dalle conversazioni quotidiane con gli ospiti e tra i membri del personale. Puoi accedere a questa memoria attraverso le app di messaggistica che già utilizzi.",
+    "closing": "Il controllo delle operazioni resta nelle tue mani."
   },
   "how": {
-    "title": "Come Procedi",
+    "title": "Come funziona",
+    "headline": "Glamy entra a far parte del tuo team, senza aggiungere un’altra schermata da gestire.",
+    "lead": "Si integra nei tuoi canali di comunicazione e nel tuo modo di lavorare.",
+    "closing": "Le conoscenze operative del tuo personale non si perdono più nelle chat.",
+    "alt": "Un’addetta ai piani usa il telefono in una camera d’albergo.",
     "model1": {
-      "title": "1. Configura - Collega i dati e definisci le regole",
-      "desc": "Collega i dati aziendali e definisci confini di accesso e regole di utilizzo. Il comportamento dell'AI resta entro limiti chiari fin dall'inizio."
+      "title": "01 — Il tuo ospite ti scrive",
+      "desc": "L’ospite contatta il tuo hotel tramite un’app di messaggistica che già utilizza."
     },
     "model2": {
-      "title": "2. Esegui - Avvia interazioni controllate",
-      "desc": "Esegui le interazioni in base alle configurazioni. Le stesse richieste seguono le stesse regole, in modo prevedibile."
+      "title": "02 — Il tuo team interviene",
+      "desc": "Glamy inoltra la richiesta al gruppo di lavoro competente. Il personale la gestisce come fa abitualmente."
     },
     "model3": {
-      "title": "3. Osserva - Monitora costi e risultati",
-      "desc": "Monitora costi e output durante le interazioni. Aggiorna le configurazioni quando serve e mantieni il controllo."
+      "title": "03 — Il tuo hotel impara",
+      "desc": "Mentre il team gestisce la richiesta, le conversazioni entrano a far parte della memoria condivisa dell’hotel."
     }
   },
   "products": {
     "label": "Ambiti di utilizzo",
-    "title": "Glamy non è stato progettato come uno strumento che si limita a parlare, ma come un ruolo operativo nel tuo business.",
-    "subline": "Nelle vendite, nelle operazioni e in ogni punto di contatto con il cliente, affianca il tuo team, svolge compiti concreti e fa avanzare il lavoro.",
+    "title": "I turni cambiano. Le persone cambiano. Ma il tuo hotel non dimentica ciò che ha imparato.",
+    "subline": "L’esperienza del personale e le decisioni quotidiane entrano a far parte della memoria condivisa del tuo hotel.",
     "techstack": {
-      "headline": "Un’infrastruttura progettata per far parte delle operazioni quotidiane.",
+      "headline": "Puoi iniziare a usare Glamy anche senza integrarlo con i tuoi sistemi attuali.",
       "items": {
-        "crm": "Sistemi CRM",
-        "erp": "ERP e Operazioni",
-        "ticketing": "Ticketing e Supporto",
-        "messaging": "Canali di Messaggistica",
+        "pms": "PMS",
+        "crm": "CRM",
+        "erp": "ERP",
+        "messaging": "Canali di messaggistica",
         "documents": "Documenti",
-        "spreadsheets": "Fogli di Calcolo",
-        "apis": "API Interne"
+        "spreadsheets": "Fogli di calcolo",
+        "apis": "API"
       }
     },
     "domains": {
       "platform": {
-        "title": "Supporto alle Vendite",
-        "desc": "Supporto in tempo reale durante la vendita. Usa dati CRM e catalogo prodotti aggiornati per aiutare il team di vendita a rispondere con precisione e ridurre la dipendenza dal presales.",
+        "title": "I tuoi sistemi attuali",
+        "desc": "Non devi sostituire i tuoi software. Pianifichiamo le eventuali integrazioni in base alle tue esigenze.",
         "tags": {
-          "one": "dati crm",
-          "two": "catalogo prodotti",
-          "three": "ciclo piu rapido"
+          "one": "infrastruttura esistente",
+          "two": "integrazioni facoltative",
+          "three": "avvio flessibile"
         }
       },
       "client": {
-        "title": "Operazioni Clienti",
-        "desc": "Dai messaggi alle richieste completate. Gestisce prenotazioni e richieste da canali come WhatsApp e le registra nei tuoi sistemi per ridurre il lavoro manuale.",
+        "title": "Il tuo personale",
+        "desc": "Il personale non deve imparare a usare una nuova app. Glamy opera attraverso i canali di comunicazione che già utilizzi.",
         "tags": {
-          "one": "whatsapp",
-          "two": "registrazione automatica",
-          "three": "meno lavoro manuale"
+          "one": "canali abituali",
+          "two": "il tuo personale",
+          "three": "facilità d’uso"
         }
       },
       "infrastructure": {
-        "title": "Reception & Concierge",
-        "desc": "Servizio continuo per ospiti e clienti. Opera come assistente di reception o concierge, gestisce le richieste e apre ticket quando serve per mantenere il servizio fluido.",
+        "title": "Su misura per il tuo hotel",
+        "desc": "In base alla capacità ricettiva del tuo hotel, definiamo insieme quali reparti coinvolgere e da dove iniziare.",
         "tags": {
-          "one": "sempre attivo",
-          "two": "ticket",
-          "three": "risposta rapida"
+          "one": "su misura",
+          "two": "team autorizzati",
+          "three": "avvio graduale"
         }
       },
       "observability": {
-        "title": "Assistenti Interni",
-        "desc": "Supporto immediato per i team interni. Risponde alle domande interne, spiega le procedure e guida le persone al posto giusto per accelerare onboarding e adattamento.",
+        "title": "Tariffe flessibili",
+        "desc": "Un costo di attivazione una tantum e un abbonamento mensile basato sulla capacità ricettiva del tuo hotel. L’utilizzo dell’intelligenza artificiale viene addebitato a parte.",
         "tags": {
-          "one": "onboarding",
-          "two": "supporto interno",
-          "three": "adattamento piu rapido"
+          "one": "attivazione una tantum",
+          "two": "abbonamento mensile",
+          "three": "costi a consumo"
         }
       }
     },
     "trademark": "",
     "suite": {
-      "title": "Nuovo Modello di Lavoro",
-      "lead": "Il modo di lavorare sta cambiando, non devi affrontarlo da solo.",
-      "cards": {
-        "storefront_web": {
-          "title": "Aumenta la Capacità Umana",
-          "desc": "Glamy potenzia la capacità e l’adattamento del tuo team per ottenere di più con le stesse persone.",
-          "tags": {
-            "web": "Web",
-            "ssr_isr": "SSR/ISR",
-            "white_label": "A marchio bianco"
-          }
-        },
-        "storefront_mobile": {
-          "title": "Grandi Team, Costi Ridotti",
-          "desc": "Gestisci grandi carichi di lavoro in modo sostenibile con team snelli e controlla i costi.",
-          "tags": {
-            "ios_android": "iOS/Android",
-            "white_label": "A marchio bianco",
-            "fast_ux": "UX veloce"
-          }
-        },
-        "picking_distribution": {
-          "title": "Scala in Modo Flessibile",
-          "desc": "Fai crescere il business in sicurezza senza aumentare il personale.",
-          "tags": {
-            "operations": "Operazioni",
-            "real_time": "Tempo reale",
-            "workflow": "Flusso"
-          }
-        },
-        "office": {
-          "title": "Non Restare Indietro",
-          "desc": "Le aziende che adottano oggi nuovi modelli di lavoro guidano la competizione di domani.",
-          "tags": {
-            "admin": "Amministrazione",
-            "rbac": "RBAC",
-            "backoffice": "Backoffice"
-          }
-        }
-      }
-    }
+      "title": "Controllo operativo",
+      "lead": "Come responsabile dell’hotel, puoi fare le tue domande direttamente all’hotel.",
+      "alt": "Il direttore generale di un hotel mentre usa il telefono.",
+      "fourth": "Glamy mette in relazione ciò che raccontano gli ospiti, le informazioni condivise dal personale e le decisioni già prese, collegando reparti e turni di lavoro.",
+      "message1": {
+        "role": "Direttore Generale",
+        "question": "Ci sono ospiti che dovremmo seguire più da vicino oggi?",
+        "desc": "I problemi emergono prima che si traducano in recensioni negative."
+      },
+      "message2": {
+        "role": "Responsabile Divisione Camere",
+        "question": "Siamo pronti per gli arrivi di oggi?",
+        "desc": "Basta una domanda per sapere a che punto sono tutti i reparti."
+      },
+      "message3": {
+        "role": "Responsabile Tecnico",
+        "question": "Perché non riusciamo a risolvere il problema del climatizzatore nella 412?",
+        "desc": "Gli interventi effettuati, le decisioni prese e i motivi per cui il problema persiste vengono valutati insieme."
+      },
+      "conclusion_title": "Conoscenze condivise, decisioni migliori."
+    },
+    "pricing_note": "Ti consigliamo noi il modello di intelligenza artificiale più adatto al tuo budget e alla qualità delle risposte che desideri. Il costo di utilizzo viene calcolato a parte, in base al modello scelto e al consumo effettivo."
   },
   "trust": {
     "title": "Trust",
@@ -192,7 +182,7 @@
     "cards": {
       "contact": {
         "title": "Contatto",
-        "desc": "Per richieste, partnership o domande generali, scriveteci via email."
+        "desc": "Scrivici via e-mail per richiedere una demo, proporre una collaborazione o per altre esigenze."
       },
       "careers": {
         "title": "Carriere",
@@ -206,5 +196,12 @@
     "legal_owner": "Titolare legale: Ozbas Ozkan – P.IVA 05604340264",
     "privacy_notice": "Informativa Privacy",
     "origin_text": "Sviluppato in Veneto, Italia"
+  },
+  "homeNav": {
+    "what": "Prodotto",
+    "how": "Come funziona",
+    "way": "Controllo operativo",
+    "products": "Come iniziare",
+    "contact": "Contatti"
   }
 }

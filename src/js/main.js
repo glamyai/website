@@ -1,10 +1,13 @@
 import "../styles/hero.css";
-import { applyTranslations, detectLanguage } from "./i18n.js";
+import { applyTranslations, detectLanguage, dictionaries } from "./i18n.js";
 import { filmWatchPath } from "./filmSources.js";
 import { initWatch } from "./watch.js";
 import { CONTACT_EMAIL, CAREERS_EMAIL } from "./config.js";
 import { applyPrivacyMetadata, renderPrivacyPage } from "./privacy.js";
-import { applyResearchMetadata, renderResearchPage } from "./research.js";
+import homepage from "./sections/homepage.js";
+import { applyHomeMetadata, homepagePath } from "./homeMetadata.js";
+import { initInlineFilm } from "./inlineFilm.js";
+import { initHeroAtmosphere } from "./heroAtmosphere.js";
 import {
   getLanguageFromPath,
   getPrivacyPath,
@@ -14,13 +17,6 @@ import {
   supportedLanguages
 } from "./routes.js";
 
-import hero from "./sections/hero.js";
-import whatWeDo from "./sections/whatWeDo.js";
-import howWeWork from "./sections/howWeWork.js";
-import products from "./sections/products.js";
-import trust from "./sections/trust.js";
-import careers from "./sections/careers.js";
-import contact from "./sections/contact.js";
 import footer from "./sections/footer.js";
 
 const main = document.getElementById("main");
@@ -43,21 +39,18 @@ if (isPrivacyPage) {
   main.replaceChildren(renderPrivacyPage(activeLang));
   applyPrivacyMetadata(activeLang);
 } else if (isResearchPage) {
-  main.replaceChildren(renderResearchPage(activeResearchSlug, activeLang));
-  applyResearchMetadata(activeResearchSlug, activeLang);
+  import("./research.js").then(({ renderResearchPage, applyResearchMetadata }) => {
+    main.replaceChildren(renderResearchPage(activeResearchSlug, activeLang));
+    applyResearchMetadata(activeResearchSlug, activeLang);
+  });
 } else if (!isWatchPage) {
-  main.innerHTML = [
-    hero(),
-    whatWeDo(),
-    howWeWork(),
-    products(),
-    trust(),
-    careers(),
-    contact()
-  ].join("");
+  if (!main.hasAttribute("data-prerendered")) main.innerHTML = homepage();
 }
 
-document.body.insertAdjacentHTML("beforeend", footer());
+if (!document.querySelector("footer")) document.body.insertAdjacentHTML("beforeend", footer());
+const updateInlineFilm = initInlineFilm();
+const isHomePage = !isDocumentPage && !isWatchPage;
+if (isHomePage && mobileMenu) mobileMenu.inert = true;
 
 function updatePrivacyLinks(lang) {
   document.querySelectorAll("[data-privacy-link]").forEach((link) => {
@@ -83,6 +76,7 @@ applyTranslations(activeLang);
 updatePrivacyLinks(activeLang);
 updateHeaderLinksForPage();
 updateWatch?.(activeLang);
+if (isHomePage) { applyHomeMetadata(activeLang, dictionaries[activeLang]); updateInlineFilm(activeLang); }
 
 function updateTrustMarkets() {
   const listEl = document.querySelector("[data-trust-markets]");
@@ -104,6 +98,7 @@ function closeMobileMenu() {
   if (!mobileMenu || !navToggle) return;
   mobileMenu.classList.remove("is-open");
   mobileMenu.setAttribute("aria-hidden", "true");
+  if (isHomePage) mobileMenu.inert = true;
   navToggle.setAttribute("aria-expanded", "false");
   document.body.classList.remove("no-scroll");
 }
@@ -112,6 +107,7 @@ function openMobileMenu() {
   if (!mobileMenu || !navToggle) return;
   mobileMenu.classList.add("is-open");
   mobileMenu.setAttribute("aria-hidden", "false");
+  if (isHomePage) mobileMenu.inert = false;
   navToggle.setAttribute("aria-expanded", "true");
   document.body.classList.add("no-scroll");
 }
@@ -156,27 +152,15 @@ function applyHeroTitleLines() {
   const text = titleEl.textContent.trim();
   if (!text) return;
 
-  const words = text.split(/\s+/);
-  const lineCount = 2;
-  const perLine = Math.ceil(words.length / lineCount);
-  const lines = [];
-  for (let i = 0; i < words.length; i += perLine) {
-    lines.push(words.slice(i, i + perLine).join(" "));
-  }
-  while (lines.length < lineCount) lines.push("");
-
-  titleEl.innerHTML = "";
-  const delays = [0, 180];
-  lines.slice(0, lineCount).forEach((line, idx) => {
-    const span = document.createElement("span");
-    span.className = "reveal-line";
-    span.setAttribute("data-reveal", "line");
-    span.style.setProperty("--delay", `${delays[idx] || 0}ms`);
-    const steps = Math.min(26, Math.max(12, Math.round(line.length / 2)));
-    span.style.setProperty("--steps", steps);
-    span.textContent = line;
-    titleEl.appendChild(span);
-  });
+  // A single reveal block lets the browser compose natural lines in every language.
+  // The previous fixed word-count split created forced breaks (including an isolated “non”).
+  const span = document.createElement("span");
+  span.className = "reveal-line";
+  span.setAttribute("data-reveal", "line");
+  span.style.setProperty("--delay", "0ms");
+  span.style.setProperty("--steps", Math.min(26, Math.max(12, Math.round(text.length / 2))));
+  span.textContent = text;
+  titleEl.replaceChildren(span);
 }
 
 applyHeroTitleLines();
@@ -201,6 +185,10 @@ document.querySelectorAll("[data-lang]").forEach((btn) => {
       closeMobileMenu();
       return;
     }
+    applyHomeMetadata(lang, dictionaries[lang]);
+    updateInlineFilm(lang);
+    history.replaceState(null, "", homepagePath(lang) + window.location.hash);
+    closeMobileMenu();
     updateTrustMarkets();
     applyHeroTitleLines();
     replaySubtitleReveal();
@@ -246,6 +234,7 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 const heroA = document.querySelector("[data-hero-video=\"a\"]");
 const heroB = document.querySelector("[data-hero-video=\"b\"]");
 const heroSection = document.querySelector(".hero");
+const updateHeroAtmosphere = initHeroAtmosphere(heroSection, heroA, heroB);
 const header = document.querySelector("header");
 const ecomHero = document.querySelector(".products-hero");
 const ecomHeroImg = document.querySelector("[data-ecom-hero-img]");
@@ -263,6 +252,7 @@ function safePlay(video) {
 function setActiveVideo(next, current) {
   if (current) current.classList.remove("is-active");
   if (next) next.classList.add("is-active");
+  updateHeroAtmosphere();
 }
 
 let activeVideo = heroA;

@@ -19,139 +19,129 @@
     "access": "Giriş"
   },
   "hero": {
-    "title": "Sadece konuşan değil, yönetilebilen yapay zeka",
-    "subtitle": "İstekleri yönlendirin, iş akışlarını çalıştırın; şirket verinize dayanarak maliyeti ve çıktıları görünür tutun.",
-    "cta_contact": "İletişime geçin",
-    "cta_careers": "Kariyer"
+    "title": "Otelinizin nasıl çalıştığını yazılımlarınız değil, çalışanlarınız biliyor.",
+    "subtitle": "Bu bilgi çoğunlukla PMS ve CRM’de değil, çalışanlarınızın deneyiminde ve sohbetlerinde saklı. Glamy, bu bilgiyi otelinizin ortak hafızasına dönüştürür.",
+    "cta_film": "Tanıtım filmini izleyin",
+    "cta_contact": "Demo talep edin"
   },
   "what": {
-    "title": "Gerçek operasyonlar için kontrollü yapay zeka iş akışları",
-    "lead": "Glamy, popüler yapay zeka modellerini şirket verinizle maliyet etkin kullanmanızı sağlar.",
+    "time": "Saat 23:40.",
+    "title": "412 numaralı odadaki misafir üçüncü kez arıyor. Klima hâlâ çalışmıyor.",
     "cap1": {
-      "title": "İstek Yönlendirme",
-      "desc": "İsteklerin hangi modele veya kurguya gideceğini kontrol edin."
+      "title": "Sistem ne biliyor?",
+      "desc": "Açık bir arıza kaydı var."
     },
     "cap2": {
-      "title": "İş Akışı Çalıştırma",
-      "desc": "Her adımı kontrol altında olan kurgular çalıştırın."
+      "title": "Ekip ne biliyor?",
+      "desc": "İki müdahale sonuç vermedi. Misafirin çocuğu uyuyor. Üst kategoride yalnızca iki oda kaldı."
     },
     "cap3": {
-      "title": "Gözlemlenebilir Operasyonlar",
-      "desc": "Etkileşim boyunca maliyetleri, kullanımı ve çıktıları izleyin."
-    }
+      "title": "Çalışan nasıl karar verir?",
+      "desc": "Deneyimli bir çalışan bu bilgileri bir araya getirip ne yapacağına karar verebilir."
+    },
+    "question": "Peki kim öğreniyor?",
+    "question_detail": "Çalışan mı, otel mi?",
+    "definition": "Glamy, otelinizin operasyonel hafızasıdır.",
+    "explanation": "Misafirlerle ve ekip içinde yapılan günlük konuşmalardan beslenir. Bu hafızaya zaten kullandığınız mesajlaşma uygulamaları üzerinden erişirsiniz.",
+    "closing": "Operasyonunuzun kontrolü sizde kalır."
   },
   "how": {
-    "title": "Nasıl İlerlersiniz",
+    "title": "Nasıl Çalışır?",
+    "headline": "Glamy otelinize yeni bir ekran olarak değil, ekibin bir parçası olarak girer.",
+    "lead": "Mevcut iletişim kanallarınız ve çalışma düzeniniz içinde görev alır.",
+    "closing": "Ekibinizin operasyonel bilgi birikimi artık sohbetlerde kaybolmaz.",
+    "alt": "Otel odasında telefonunu kullanan kat hizmetleri çalışanı.",
     "model1": {
-      "title": "1. Kur - Verinizi ve kuralları tanımlayın",
-      "desc": "Şirket verinizi bağlayın, erişim sınırlarını ve kullanım kurallarını belirleyin. Yapay zeka neyi, nasıl ve hangi sınırlar içinde kullanacağını baştan bilir."
+      "title": "01 — Misafiriniz yazar",
+      "desc": "Misafiriniz, zaten kullandığı mesajlaşma uygulaması üzerinden otelinize ulaşır."
     },
     "model2": {
-      "title": "2. Çalıştır - Kontrollü etkileşimleri başlatın",
-      "desc": "Tanımladığınız kurgulara göre etkileşimleri çalıştırın. Aynı istekler, aynı kurallarla, öngörülebilir şekilde ilerler."
+      "title": "02 — Ekibiniz harekete geçer",
+      "desc": "Glamy, talebi ilgili personel grubuna iletir. Ekibiniz talebi mevcut çalışma düzeni içinde ele alır."
     },
     "model3": {
-      "title": "3. Gör - Maliyetleri ve çıktıları izleyin",
-      "desc": "Etkileşimler boyunca harcamaları ve üretilen çıktıları görün. Gerektikçe kurguları güncelleyin, kontrolü elinizde tutun."
+      "title": "03 — Oteliniz öğrenir",
+      "desc": "Ekip talebi ele alırken konuşulanlar otelinizin ortak hafızasına eklenir."
     }
   },
   "products": {
     "label": "Kullanım Alanları",
-    "title": "Glamy’i işinizde sadece konuşan bir araç değil, çalışan bir rol olarak tasarladık.",
-    "subline": "Satışta, operasyonda ve müşteriyle temas eden her noktada ekibinizin yanında durur, görev alır ve işi ilerletir.",
+    "title": "Vardiyalar değişir. İnsanlar değişir. Ama oteliniz öğrendiklerini unutmaz.",
+    "subline": "Ekibinizin deneyimi ve günlük kararları otelinizin ortak hafızasında birikir.",
     "techstack": {
-      "headline": "Günlük operasyonların parçası olacak şekilde tasarlanmış bir altyapı.",
+      "headline": "Glamy’yi mevcut sistemlerinize entegre etmeden de kullanmaya başlayabilirsiniz.",
       "items": {
-        "crm": "CRM Sistemleri",
-        "erp": "ERP ve Operasyon",
-        "ticketing": "Ticket ve Destek",
+        "pms": "PMS",
+        "crm": "CRM",
+        "erp": "ERP",
         "messaging": "Mesajlaşma Kanalları",
         "documents": "Dokümanlar",
         "spreadsheets": "Tablolar",
-        "apis": "İç API’ler"
+        "apis": "API’ler"
       }
     },
     "domains": {
       "platform": {
-        "title": "Satış Destek",
-        "desc": "Satış görüşmelerinde anında destek. CRM veriniz ve ürün katalog verinizle satış ekibinizin görüşme anında doğru bilgiyle ilerlemesini sağlar ve ön satış ihtiyacını azaltır.",
+        "title": "Mevcut sistemleriniz",
+        "desc": "Yazılımlarınızı değiştirmeniz gerekmez. İhtiyaç duyduğunuz entegrasyonları kullanım kapsamına göre planlarız.",
         "tags": {
-          "one": "gerçek veri",
-          "two": "anında destek",
-          "three": "daha hızlı satış"
+          "one": "mevcut altyapı",
+          "two": "isteğe bağlı entegrasyon",
+          "three": "esnek başlangıç"
         }
       },
       "client": {
-        "title": "Müşteri Operasyonları",
-        "desc": "Mesajları işleme dönüştürün. WhatsApp gibi kanallardan gelen rezervasyon ve talepleri alır, sistemlerinize işler ve manuel işi azaltır.",
+        "title": "Mevcut ekipleriniz",
+        "desc": "Çalışanlarınızın yeni bir uygulama öğrenmesi gerekmez. Glamy, mevcut iletişim kanallarınızda görev alır.",
         "tags": {
-          "one": "whatsapp",
-          "two": "otomatik kayıt",
-          "three": "daha az manuel iş"
+          "one": "alışılmış kanallar",
+          "two": "mevcut ekipler",
+          "three": "kolay adaptasyon"
         }
       },
       "infrastructure": {
-        "title": "Ön Büro & Konsiyerj",
-        "desc": "Misafirler için kesintisiz hizmet. Resepsiyon veya konsiyerj asistanı gibi çalışır; talepleri karşılar ve gerektiğinde kayıt açar, hizmetin aksamamasını sağlar.",
+        "title": "Otelinize özel kullanım",
+        "desc": "Otelinizin kapasitesini dikkate alarak katılacak ekipleri ve ilk kullanım alanını birlikte belirleriz.",
         "tags": {
-          "one": "7/24",
-          "two": "ticket açma",
-          "three": "hızlı yanıt"
+          "one": "otelinize özel",
+          "two": "yetkili ekipler",
+          "three": "aşamalı devreye alma"
         }
       },
       "observability": {
-        "title": "İç Asistanlar",
-        "desc": "İç ekipler için anında destek. İç soruları yanıtlar, prosedürleri açıklar ve doğru yöne yönlendirir; uyum ve adaptasyon süresini kısaltır.",
+        "title": "Esnek ücretlendirme",
+        "desc": "Bir defalık kurulum ücreti ve otelinizin kapasitesine göre aylık abonelik. Yapay zeka kullanımı ayrıca ücretlendirilir.",
         "tags": {
-          "one": "hızlı adaptasyon",
-          "two": "iç destek",
-          "three": "daha az soru"
+          "one": "tek seferlik kurulum",
+          "two": "aylık abonelik",
+          "three": "kullanım bazlı ücret"
         }
       }
     },
     "trademark": "",
     "suite": {
-      "title": "Yeni Çalışma Modeli",
-      "lead": "Çalışma biçimi değişiyor, bunu tek başınıza yönetmek zorunda değilsiniz.",
-      "cards": {
-        "storefront_web": {
-          "title": "İnsan Çalışanlarınızın Kapasitesini Artırın",
-          "desc": "Glamy, mevcut çalışanlarınızın kapasitesini ve adaptasyonunu artırarak aynı ekiple daha fazlasını mümkün kılar.",
-          "tags": {
-            "web": "Web",
-            "ssr_isr": "SSR/ISR",
-            "white_label": "Marka bağımsız"
-          }
-        },
-        "storefront_mobile": {
-          "title": "Az Maliyetle Büyük Ekipler",
-          "desc": "Glamy ile odak ekiplerle büyük iş yükünü sürdürülebilir şekilde yönetin ve maliyetlerinizi kontrol altında tutun.",
-          "tags": {
-            "ios_android": "iOS/Android",
-            "white_label": "Marka bağımsız",
-            "fast_ux": "Hızlı UX"
-          }
-        },
-        "picking_distribution": {
-          "title": "Esnek Ölçeklenin",
-          "desc": "Talep arttığında yeni ekipler kurmadan işinizi güvenle büyütün.",
-          "tags": {
-            "operations": "Operasyonlar",
-            "real_time": "Gerçek zamanlı",
-            "workflow": "İş akışı"
-          }
-        },
-        "office": {
-          "title": "Geri Kalmayın",
-          "desc": "Yeni çalışma modellerini bugün benimseyen şirketler, yarının rekabetinde öne geçiyor.",
-          "tags": {
-            "admin": "Yönetim",
-            "rbac": "RBAC",
-            "backoffice": "Arka ofis"
-          }
-        }
-      }
-    }
+      "title": "Operasyonel Kontrol",
+      "lead": "Yönetici olarak doğrudan otelinize soru sorabilirsiniz.",
+      "alt": "Otelde telefonunu kullanan genel müdür.",
+      "fourth": "Glamy, misafirlerin anlattıklarını, ekiplerin bildirdiklerini ve geçmiş kararları departmanlar ve vardiyalar arasında birbirine bağlar.",
+      "message1": {
+        "role": "Genel Müdür",
+        "question": "Bugün özellikle ilgilenmemiz gereken misafirler var mı?",
+        "desc": "Sorunlar olumsuz misafir yorumlarına dönüşmeden görünür hâle gelir."
+      },
+      "message2": {
+        "role": "Odalar Bölümü Müdürü",
+        "question": "Bugünkü girişlere hazır mıyız?",
+        "desc": "Tüm departmanların hazırlık durumu tek bir soruyla ortaya çıkar."
+      },
+      "message3": {
+        "role": "Teknik Müdür",
+        "question": "412’nin klima sorununu neden çözemiyoruz?",
+        "desc": "Daha önce nelerin denendiği, hangi kararların alındığı ve sorunun neden devam ettiği birlikte değerlendirilir."
+      },
+      "conclusion_title": "Ortak bilgi, daha iyi kararlar."
+    },
+    "pricing_note": "Bütçenize ve beklediğiniz yanıt kalitesine uygun yapay zeka modelini biz öneririz. Kullanım bedeli, modele ve kullanım miktarına göre ayrıca hesaplanır."
   },
   "trust": {
     "title": "Güven",
@@ -192,7 +182,7 @@
     "cards": {
       "contact": {
         "title": "İletişim",
-        "desc": "Genel sorular, iş ortaklıkları veya diğer talepler için bize e-posta gönderin."
+        "desc": "Demo, iş ortaklıkları veya diğer talepler için bize e-posta gönderin."
       },
       "careers": {
         "title": "Kariyer",
@@ -206,5 +196,12 @@
     "legal_owner": "Yasal Sahip: Ozbas Ozkan – P.IVA 05604340264",
     "privacy_notice": "Gizlilik Bildirimi",
     "origin_text": "Veneto, İtalya’da geliştirildi"
+  },
+  "homeNav": {
+    "what": "Ürün",
+    "how": "Nasıl Çalışır",
+    "way": "Operasyonel Kontrol",
+    "products": "Başlangıç",
+    "contact": "İletişim"
   }
 }

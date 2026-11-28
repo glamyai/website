@@ -104,6 +104,7 @@ export function applyResearchMetadata(slug, lang) {
   applyLocalizedPageMetadata({
     lang: normalizeLanguage(lang),
     metadata: researchMetadata[pageSlug],
+    includeAlternates: pageSlug === "living-organization-thesis",
     pathForLanguage: (pageLang) => getResearchPath(pageLang, pageSlug)
   });
 }

@@ -1,0 +1,17 @@
+# Glamy
+
+> Glamy is your hotel's operational memory. It learns from everyday conversations with guests and between team members, through messaging apps already in use. Managers can ask questions across departments and shifts while staying in control of operations.
+
+Glamy can be used without integrating existing systems. Scope and optional integrations are planned for each hotel. Pricing comprises a one-time setup fee, a monthly subscription based on hotel capacity, and separately billed AI usage. Contact: contact@glamyai.com.
+
+## Official public pages
+
+- [English](https://glamyai.com/en/)
+- [Türkçe](https://glamyai.com/tr/)
+- [Italiano](https://glamyai.com/it/)
+- [Product film](https://glamyai.com/watch/)
+- [The Living Organization Thesis](https://glamyai.com/en/research/living-organization-thesis/)
+- [Yaşayan Organizasyon Tezi](https://glamyai.com/tr/research/living-organization-thesis/)
+- [La tesi dell'organizzazione vivente](https://glamyai.com/it/research/living-organization-thesis/)
+
+This file is an experimental, optional discovery convention; it does not establish ranking, citation or training guarantees.

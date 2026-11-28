@@ -19,139 +19,129 @@
     "access": "Access"
   },
   "hero": {
-    "title": "AI you can operate, not just chat with",
-    "subtitle": "Route requests, run workflows, and keep costs and outcomes observable — grounded in your company data.",
-    "cta_contact": "Talk to us",
-    "cta_careers": "Careers"
+    "title": "Your hotel’s software doesn’t know how your hotel really works. Your people do.",
+    "subtitle": "Much of this knowledge lives not in your PMS or CRM, but in your team's experience and conversations. Glamy turns it into your hotel's shared memory.",
+    "cta_film": "Watch the video",
+    "cta_contact": "Request a demo"
   },
   "what": {
-    "title": "Build controlled AI workflows for real operations",
-    "lead": "Glamy lets you use popular AI models on your company data in a cost-effective way.",
+    "time": "It's 11:40 p.m.",
+    "title": "The guest in Room 412 calls for the third time. The AC still isn't working.",
     "cap1": {
-      "title": "Request Routing",
-      "desc": "Control how requests are routed to models or configurations."
+      "title": "What does the system know?",
+      "desc": "There's an open maintenance ticket."
     },
     "cap2": {
-      "title": "Run Configurations",
-      "desc": "Run controlled configurations with explicit steps."
+      "title": "What does the team know?",
+      "desc": "Two repair attempts have failed. The guest’s child is asleep. Only two higher-category rooms are still available."
     },
     "cap3": {
-      "title": "Observable Operations",
-      "desc": "Track costs, usage, and outcomes across interactions."
-    }
+      "title": "How does a team member decide?",
+      "desc": "An experienced team member can put these details together and decide what to do."
+    },
+    "question": "But who actually learns?",
+    "question_detail": "The employee or the hotel?",
+    "definition": "Glamy is your hotel’s operational memory.",
+    "explanation": "It learns from everyday conversations with guests and between team members. You can access this memory through the messaging apps you already use.",
+    "closing": "You stay in control of your operations."
   },
   "how": {
-    "title": "How You Move Forward",
+    "title": "How It Works",
+    "headline": "Glamy joins your hotel as part of your team, not as another screen to manage.",
+    "lead": "It works within your existing communication channels and workflows.",
+    "closing": "Your team’s operational knowledge no longer gets lost in conversations.",
+    "alt": "A housekeeping employee using her phone in a hotel room.",
     "model1": {
-      "title": "1. Set Up — Connect your data and define rules",
-      "desc": "Connect your company data and set access boundaries and usage rules. AI behavior stays within clear limits from the start."
+      "title": "01 — Your guest reaches out",
+      "desc": "Your guest contacts your hotel through a messaging app they already use."
     },
     "model2": {
-      "title": "2. Run — Start controlled interactions",
-      "desc": "Run interactions based on your configurations. The same requests follow the same rules, predictably."
+      "title": "02 — Your team takes action",
+      "desc": "Glamy routes the request to the appropriate staff group. Your team handles it within its existing workflow."
     },
     "model3": {
-      "title": "3. Observe — Monitor costs and outcomes",
-      "desc": "Track spend and outputs across interactions. Adjust configurations when needed, and keep control."
+      "title": "03 — Your hotel learns",
+      "desc": "As the team handles the request, those conversations become part of your hotel’s shared memory."
     }
   },
   "products": {
     "label": "Use Cases",
-    "title": "Glamy is not designed as a tool that just talks, but as a role that works within your business.",
-    "subline": "Across sales, operations, and every customer touchpoint, it supports your team, takes responsibility, and moves the work forward.",
+    "title": "Shifts change. People change. But your hotel remembers what it has learned.",
+    "subline": "Your team’s experience and daily decisions become part of your hotel’s shared memory.",
     "techstack": {
-      "headline": "An infrastructure designed to be part of everyday operations.",
+      "headline": "You can start using Glamy without integrating it with your existing systems.",
       "items": {
-        "crm": "CRM Systems",
-        "erp": "ERP & Operations",
-        "ticketing": "Ticketing",
+        "pms": "PMS",
+        "crm": "CRM",
+        "erp": "ERP",
         "messaging": "Messaging Channels",
         "documents": "Documents",
         "spreadsheets": "Spreadsheets",
-        "apis": "Internal APIs"
+        "apis": "APIs"
       }
     },
     "domains": {
       "platform": {
-        "title": "Sales Enablement",
-        "desc": "Real-time support during sales conversations. Use live CRM and product catalog data to help your sales team respond accurately and reduce presales dependency.",
+        "title": "Your existing systems",
+        "desc": "You don’t need to replace your software. We plan any necessary integrations around your needs.",
         "tags": {
-          "one": "live crm",
-          "two": "product catalog",
-          "three": "faster cycles"
+          "one": "existing infrastructure",
+          "two": "optional integrations",
+          "three": "flexible start"
         }
       },
       "client": {
-        "title": "Customer Operations",
-        "desc": "Turn messages into completed requests. Handle reservations and incoming requests from channels like WhatsApp and write them into your systems to reduce manual work.",
+        "title": "Your existing teams",
+        "desc": "Your team doesn’t need to learn a new app. Glamy works within your existing communication channels.",
         "tags": {
-          "one": "whatsapp",
-          "two": "auto capture",
-          "three": "less manual work"
+          "one": "familiar channels",
+          "two": "existing teams",
+          "three": "easy adoption"
         }
       },
       "infrastructure": {
-        "title": "Front Desk & Concierge",
-        "desc": "Always-on service for guests and customers. Act as a front desk or concierge assistant, handle requests, and open tickets when needed to keep service running smoothly.",
+        "title": "Tailored to your hotel",
+        "desc": "Based on your hotel’s size, we define which teams to involve and where to start.",
         "tags": {
-          "one": "always-on",
-          "two": "ticketing",
-          "three": "faster response"
+          "one": "hotel-specific",
+          "two": "authorized teams",
+          "three": "phased rollout"
         }
       },
       "observability": {
-        "title": "Internal Assistants",
-        "desc": "Instant help for internal teams. Answer internal questions, explain procedures, and guide people to the right place to shorten onboarding and adaptation time.",
+        "title": "Flexible pricing",
+        "desc": "A one-time setup fee and a monthly subscription based on your hotel's capacity. AI usage is billed separately.",
         "tags": {
-          "one": "onboarding",
-          "two": "internal help",
-          "three": "faster adaptation"
+          "one": "one-time setup",
+          "two": "monthly subscription",
+          "three": "usage-based fees"
         }
       }
     },
     "trademark": "",
     "suite": {
-      "title": "New Way of Working",
-      "lead": "Work is changing, and you don’t have to handle it alone.",
-      "cards": {
-        "storefront_web": {
-          "title": "Increase Human Capacity",
-          "desc": "Glamy boosts the capacity and adaptability of your existing team to achieve more with the same people.",
-          "tags": {
-            "web": "Web",
-            "ssr_isr": "SSR/ISR",
-            "white_label": "White-label"
-          }
-        },
-        "storefront_mobile": {
-          "title": "Large Teams, Lower Cost",
-          "desc": "Handle large workloads sustainably with focused teams while keeping costs under control.",
-          "tags": {
-            "ios_android": "iOS/Android",
-            "white_label": "White-label",
-            "fast_ux": "Fast UX"
-          }
-        },
-        "picking_distribution": {
-          "title": "Scale Flexibly",
-          "desc": "Grow your business confidently as demand increases, without expanding headcount.",
-          "tags": {
-            "operations": "Operations",
-            "real_time": "Real-time",
-            "workflow": "Workflow"
-          }
-        },
-        "office": {
-          "title": "Don’t Fall Behind",
-          "desc": "Companies adopting new ways of working today are setting the pace for tomorrow.",
-          "tags": {
-            "admin": "Admin",
-            "rbac": "RBAC",
-            "backoffice": "Backoffice"
-          }
-        }
-      }
-    }
+      "title": "Operational Control",
+      "lead": "As a manager, you can ask your hotel directly.",
+      "alt": "A hotel general manager using his phone.",
+      "fourth": "Glamy connects what guests have told you, what teams have reported and past decisions across departments and shifts.",
+      "message1": {
+        "role": "General Manager",
+        "question": "Are there any guests who need special attention today?",
+        "desc": "Issues become visible before they turn into negative guest reviews."
+      },
+      "message2": {
+        "role": "Rooms Division Manager",
+        "question": "Are we ready for today’s arrivals?",
+        "desc": "A single question reveals each department’s readiness."
+      },
+      "message3": {
+        "role": "Engineering Manager",
+        "question": "Why can’t we fix the AC in 412?",
+        "desc": "Previous repair attempts, decisions and the reasons the problem persists are brought together."
+      },
+      "conclusion_title": "Shared knowledge, better decisions."
+    },
+    "pricing_note": "We recommend an AI model that balances your budget with the response quality you need. Usage is billed separately based on the model and how much you use it."
   },
   "trust": {
     "title": "Trust",
@@ -192,7 +182,7 @@
     "cards": {
       "contact": {
         "title": "Contact",
-        "desc": "For inquiries, partnerships, or general questions, email us."
+        "desc": "Email us for demo requests, partnerships or other inquiries."
       },
       "careers": {
         "title": "Careers",
@@ -206,5 +196,12 @@
     "legal_owner": "Legal Owner: Ozbas Ozkan – P.IVA 05604340264",
     "privacy_notice": "Privacy Notice",
     "origin_text": "Built in Veneto, Italy"
+  },
+  "homeNav": {
+    "what": "Product",
+    "how": "How It Works",
+    "way": "Operational Control",
+    "products": "Getting Started",
+    "contact": "Contact"
   }
 }
